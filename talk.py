@@ -161,7 +161,7 @@ with sd.InputStream(
                                     "messages": [
                                         {
                                             "role": "system",
-                                            "content": "You are a helpful assistant. Answer in at MAX 3 lines."
+                                            "content": "You are a helpful assistant. Answer in at MAX 3 lines and do not use emojis."
                                         },
                                         {
                                             "role": "user",
