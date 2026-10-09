@@ -12,6 +12,7 @@ from silero_vad import load_silero_vad
 
 from piper import PiperVoice
 from piper.config import SynthesisConfig
+from execution_tree import execute_request
 
 # -------------------------
 # Settings
@@ -104,7 +105,7 @@ with sd.InputStream(
     blocksize=CHUNK_SIZE
 ) as stream:
 
-    while text.strip().lower() not in ["exit.", "quit.", "bye."]:
+    while True:
 
         audio_chunks = []
         speaking = False
@@ -158,6 +159,9 @@ with sd.InputStream(
 
         print("You:", text.strip())
 
+        if text.strip().lower().rstrip(".") in ["exit", "quit", "bye"]:
+            break
+
         response = session.post("http://localhost:11434/api/chat",
                                 json={
                                     "model": "qwen3:8b",
@@ -179,9 +183,7 @@ with sd.InputStream(
 
         answer = json.loads(response.json()["message"]["content"])
 
-        print(f"Action: {answer['action']}\nContent: {answer['content']}\nMetadata: {answer['metadata']}")
-
-        # print("System:", answer["content"])
+        print(answer)
 
         for chunk in voice.synthesize(answer["content"], syn_config=syn_config):
 
@@ -191,3 +193,20 @@ with sd.InputStream(
             )
 
             sd.wait()
+
+        if answer["action"] == "execute":
+            execute_request(answer)
+
+    exit_statement = "Have a good day! Goodbye."
+
+    print("System:", exit_statement)
+
+    for chunk in voice.synthesize(exit_statement, syn_config=syn_config):
+
+        sd.play(
+                chunk.audio_float_array,
+                samplerate=chunk.sample_rate
+        )
+
+        sd.wait()
+          
