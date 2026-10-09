@@ -1,7 +1,10 @@
+import json
+
 import sounddevice as sd
 import numpy as np
 import torch
 import requests
+from system_prompt import SYSTEM_PROMPT
 
 import subprocess
 from faster_whisper import WhisperModel
@@ -69,7 +72,7 @@ response = session.post("http://localhost:11434/api/chat",
                         "messages": [
                         {
                          "role": "system",
-                        "content": "Reply with a \"Hi\""
+                        "content": "Reply with a \".\""
                         }
                     ],
         "stream": False,
@@ -161,7 +164,7 @@ with sd.InputStream(
                                     "messages": [
                                         {
                                             "role": "system",
-                                            "content": "You are a helpful assistant. Answer in at MAX 3 lines and do not use emojis."
+                                            "content": SYSTEM_PROMPT.strip()
                                         },
                                         {
                                             "role": "user",
@@ -174,11 +177,13 @@ with sd.InputStream(
             }       
         )
 
-        response_text = response.json()["message"]["content"]
+        answer = json.loads(response.json()["message"]["content"])
 
-        print("System:", response_text)
+        print(f"Action: {answer['action']}\nContent: {answer['content']}\nMetadata: {answer['metadata']}")
 
-        for chunk in voice.synthesize(response_text, syn_config=syn_config):
+        # print("System:", answer["content"])
+
+        for chunk in voice.synthesize(answer["content"], syn_config=syn_config):
 
             sd.play(
                 chunk.audio_float_array,
