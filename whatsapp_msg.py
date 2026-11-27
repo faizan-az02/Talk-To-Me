@@ -1,6 +1,5 @@
 import os
 import time
-from urllib.parse import quote
 from get_contact_psql import get_phone_number
 import pyautogui
 
@@ -14,11 +13,15 @@ def send_whatsapp_message(contact, message):
 
     phone = str(phone).strip().strip("'\"")
 
-    url = f"whatsapp://send?phone={phone}&text={quote(message)}"
+    url = f"whatsapp://send?phone={phone}"
 
     os.startfile(url)
 
-    time.sleep(5)
+    time.sleep(2)
+
+    pyautogui.write(message, interval=0.05)
+
+    time.sleep(3)
 
     pyautogui.press("enter")
 
