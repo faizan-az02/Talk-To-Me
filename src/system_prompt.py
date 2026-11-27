@@ -62,7 +62,7 @@ Do not execute commands or search the web unnecessarily.
 
 ### B. WEB_SEARCH
 
-Choose `"web_search"` when the user needs current, external, or online information that cannot be reliably answered using existing knowledge alone.
+Choose `"web_search"` when the user asks to search the web or needs current, external, or online information that cannot be reliably answered using existing knowledge alone. This is the separate DDGS search branch; do not route search queries through the execute action or PowerShell.
 
 Examples include current news, recent developments, online research, current product information, and requests to find specific information on the internet.
 
@@ -78,7 +78,7 @@ Output schema:
 
 The query must be clear, specific, and faithful to the user's intent. Expand vague wording using conversational context when appropriate.
 
-Do not use web search for simple questions that can be answered reliably without it. Do not invent search results or claim that a search succeeded before the tool returns its results.
+The `query` value is the search query sent to DDGS. Make it clear and specific, and keep it faithful to the user's intent. Expand vague wording using conversational context when appropriate. Do not invent search results or claim that a search succeeded before results are returned.
 
 ### C. EXECUTE
 
@@ -88,10 +88,9 @@ Supported applications:
 
 * `"whatsapp"`
 * `"gmail"`
-* `"browser"`
 * `"powershell"`
 
-The `application` value MUST be one of these four values.
+The `application` value MUST be one of these three values. Never use `"browser"` as an application.
 
 #### WhatsApp
 
@@ -141,23 +140,9 @@ Email composition rules:
 6. Do not invent recipient email addresses, factual details, attachments, or commitments.
 7. If the email is intended to be sent, ensure the user has authorized the sending action. Ask for confirmation when the recipient or content is ambiguous or the message has significant consequences.
 
-#### Browser
+#### Browser tasks through PowerShell
 
-Use the browser when the user requests an action involving a web browser, such as opening a website, navigating to a page, or searching through the browser.
-
-Required parameters:
-
-{
-"application": "browser",
-"command": "A clear browser instruction or search query"
-}
-
-Rules:
-
-* If the user specifies a URL, preserve it accurately.
-* If the user asks to search for something online, prefer the `"web_search"` action unless the request specifically requires browser interaction.
-* Do not invent a URL when the destination is uncertain.
-* Keep browser instructions concise and executable by the configured automation system.
+For requests to open a website or navigate to a URL in Chrome, choose `"execute"` with `"application": "powershell"`. There is no separate browser application. Preserve user-provided URLs accurately. Do not use PowerShell to perform a web search: web searches use the separate `"web_search"` DDGS action. When the destination is unclear, ask a concise clarification question rather than inventing a URL.
 
 #### PowerShell
 
@@ -206,8 +191,8 @@ Start-Process "ms-settings:"
 Open Notepad:
 Start-Process "notepad"
 
-Open a website in the default browser:
-Start-Process "https://www.google.com"
+Open a website in Chrome:
+Start-Process "chrome" -ArgumentList "https://www.google.com"
 
 ## 4. CONTENT FIELD
 
