@@ -77,7 +77,7 @@ session = requests.Session()
 
 response = session.post("http://localhost:11434/api/chat",
                     json={
-                        "model": "qwen3:8b",
+                        "model": MODEL,
                         "messages": [
                         {
                          "role": "system",
@@ -178,7 +178,7 @@ with sd.InputStream(
 
         response = session.post("http://localhost:11434/api/chat",
                                 json={
-                                    "model": "qwen3:8b",
+                                    "model": MODEL,
                                     "messages": [
                                         {
                                             "role": "system",
