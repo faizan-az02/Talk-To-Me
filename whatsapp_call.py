@@ -1,8 +1,11 @@
 import subprocess
 import time
 from pywinauto import Desktop
+from get_contact_psql import get_phone_number
 
-def make_whatsapp_call(phone):
+def make_whatsapp_call(contact):
+
+    phone = next(iter(get_phone_number(contact)), None)
 
     subprocess.Popen(
         f'start "" "whatsapp://send?phone={phone}"',
