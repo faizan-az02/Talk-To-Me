@@ -1,6 +1,6 @@
-from powershell import run_command
-from whatsapp_call import make_whatsapp_call
-from whatsapp_msg import send_whatsapp_message
+from actions.powershell import run_command
+from actions.whatsapp_call import make_whatsapp_call
+from actions.whatsapp_msg import send_whatsapp_message
 
 def execute_request(answer):
 

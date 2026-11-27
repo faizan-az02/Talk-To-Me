@@ -18,7 +18,9 @@ The project is designed to run fully on your machine.
 
 ```text
 Talk-To-Me/
-+-- talk.py                  # Main local voice conversation loop
++-- src/talk.py              # Main local voice conversation loop
++-- src/system_prompt.py     # Assistant instructions
++-- actions/                 # Supported action handlers
 +-- voices/                  # Piper ONNX voice models and metadata
 +-- README.md
 ```
@@ -55,7 +57,7 @@ ollama serve
 Run the assistant:
 
 ```bash
-python talk.py
+python -m src.talk
 ```
 
 When the script starts, it loads:

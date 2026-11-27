@@ -1,7 +1,7 @@
 import subprocess
 import time
 from pywinauto import Desktop
-from get_contact_psql import get_phone_number
+from actions.get_contact_psql import get_phone_number
 
 def make_whatsapp_call(contact):
 

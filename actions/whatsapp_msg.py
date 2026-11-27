@@ -1,6 +1,6 @@
 import os
 import time
-from get_contact_psql import get_phone_number
+from actions.get_contact_psql import get_phone_number
 import pyautogui
 
 
