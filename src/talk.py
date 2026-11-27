@@ -13,11 +13,10 @@ import numpy as np
 import torch
 import requests
 from system_prompt import SYSTEM_PROMPT
-
 import subprocess
 from faster_whisper import WhisperModel
 from silero_vad import load_silero_vad
-
+import os
 from piper import PiperVoice
 from piper.config import SynthesisConfig
 from actions.execution_tree import execute_request
@@ -28,6 +27,7 @@ from actions.execution_tree import execute_request
 
 SAMPLE_RATE = 16000
 RECORD_SECONDS = 5
+MODEL = os.getenv("MODEL")
 
 # -------------------------
 # Load Whisper
