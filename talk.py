@@ -183,6 +183,7 @@ with sd.InputStream(
                                         }
                                     ],
                                 "stream": False,
+                                "format": "json",
                                 "think": False,
                                 "keep_alive": -1,
             }       
