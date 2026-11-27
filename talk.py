@@ -87,6 +87,12 @@ print("Ollama loaded.")
 text = ""
 audio_chunks = []
 
+# -------------------------
+# Short-Term Memory
+# -------------------------
+
+conversation_history = []
+
 CHUNK_SIZE = 512
 SPEECH_THRESHOLD = 0.5
 SILENCE_DURATION = 1
@@ -170,6 +176,7 @@ with sd.InputStream(
                                             "role": "system",
                                             "content": SYSTEM_PROMPT.strip()
                                         },
+                                        *conversation_history,
                                         {
                                             "role": "user",
                                             "content": text.strip()
@@ -182,6 +189,23 @@ with sd.InputStream(
         )
 
         answer = json.loads(response.json()["message"]["content"])
+
+        # -------------------------
+        # Update Short-Term Memory
+        # -------------------------
+
+        conversation_history.append({
+            "role": "user",
+            "content": text.strip()
+        })
+
+        conversation_history.append({
+            "role": "assistant",
+            "content": json.dumps(answer)
+        })
+
+        # Retain only the last 5 question-answer pairs
+        conversation_history = conversation_history[-10:]
 
         print(answer)
 
@@ -209,4 +233,3 @@ with sd.InputStream(
         )
 
         sd.wait()
-          
