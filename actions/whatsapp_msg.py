@@ -9,7 +9,7 @@ def send_whatsapp_message(contact, message):
 
     if not phone:
         print(f"Contact not found: {contact}")
-        return False
+        return
 
     phone = str(phone).strip().strip("'\"")
 
@@ -26,4 +26,4 @@ def send_whatsapp_message(contact, message):
     pyautogui.press("enter")
 
     print(f"Message sent to {phone}!")
-    return True
+    return

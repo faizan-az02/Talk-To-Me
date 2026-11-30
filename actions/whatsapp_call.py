@@ -7,6 +7,10 @@ def make_whatsapp_call(contact):
 
     phone = next(iter(get_phone_number(contact)), None)
 
+    if not phone:
+        print("Phone number not found.")
+        return
+
     subprocess.Popen(
         f'start "" "whatsapp://send?phone={phone}"',
         shell=True
