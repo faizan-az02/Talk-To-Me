@@ -69,6 +69,38 @@ vad_model = load_silero_vad()
 print("Silero VAD loaded.")
 
 # -------------------------
+# Load Application Launchers
+# -------------------------
+
+print("Loading application launchers...")
+
+result = subprocess.run(
+    [
+        "powershell.exe",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; "
+        "Get-StartApps | Sort-Object Name | ConvertTo-Json -Compress"
+    ],
+    capture_output=True,
+    text=True,
+    encoding="utf-8",
+    check=True
+)
+
+LAUNCHERS = result.stdout.strip()
+
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace(
+    "__LAUNCHERS__",
+    LAUNCHERS,
+    1
+)
+
+print("Application launchers loaded.")
+
+
+# -------------------------
 # Load Ollama
 # -------------------------
 
