@@ -28,6 +28,7 @@ from actions.execution_tree import execute_request
 SAMPLE_RATE = 16000
 RECORD_SECONDS = 5
 MODEL = os.getenv("MODEL")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL")
 
 # -------------------------
 # Load Whisper
@@ -75,7 +76,7 @@ print("Loading Ollama...")
 
 session = requests.Session()
 
-response = session.post("http://localhost:11434/api/chat",
+response = session.post(f"http://{OLLAMA_BASE_URL}:11434/api/chat",
                     json={
                         "model": MODEL,
                         "messages": [
@@ -176,7 +177,7 @@ with sd.InputStream(
         if text.strip().lower().rstrip(".") in ["exit", "quit", "bye"]:
             break
 
-        response = session.post("http://localhost:11434/api/chat",
+        response = session.post(f"http://{OLLAMA_BASE_URL}:11434/api/chat",
                                 json={
                                     "model": MODEL,
                                     "messages": [
