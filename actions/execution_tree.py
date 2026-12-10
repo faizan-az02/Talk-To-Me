@@ -5,7 +5,10 @@ from actions.whatsapp_msg import send_whatsapp_message
 def execute_request(answer):
 
     if answer["parameters"]["application"] == "powershell":
-        run_command(answer["parameters"]["command"])
+        run_command(
+            answer["parameters"]["command"],
+            answer["parameters"]["request"]
+        )
 
     elif answer["parameters"]["application"] == "whatsapp":
         if answer["parameters"]["command"]["request"] == "call":
